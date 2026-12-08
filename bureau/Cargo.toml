@@ -1,6 +1,6 @@
 [package]
 name = "carnet"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 description = "Reçoit, chiffrés, les relevés et les données de santé envoyés par Nutrifood, Moni-vie et Médifiche, rangés par personne"
 license = "GPL-3.0-or-later"
