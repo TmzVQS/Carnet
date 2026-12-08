@@ -12,6 +12,12 @@ Carnet est une appli pour ordinateur (Mac, Windows, Linux). Elle reçoit, chiffr
 
 Pour un **soignant** (diététicien, médecin, kiné…) qui suit plusieurs patients, ou pour **la famille** (vous-même, un enfant, un parent âgé).
 
+<img src="docs/captures/courbes-nutrifood.png" width="100%" alt="Courbes Nutrifood d'une personne : calories et protéines jour par jour, avec l'objectif">
+
+<img src="docs/captures/courbes-min.png" width="49%" alt="Courbes Moni-vie : sommeil et pas"> <img src="docs/captures/documents.png" width="49%" alt="Documents reçus, classés par appli et par date">
+
+<img src="docs/captures/telephone-envoye.png" width="24%" alt="Sur le téléphone : relevé envoyé et rangé"> <img src="docs/captures/telephone-fichier.png" width="24%" alt="Ordinateur injoignable : le fichier chiffré à envoyer">
+
 ## Comment ça marche
 
 1. **Ajoutez une personne** dans Carnet (« Max », « Min »…). Chacune a son dossier : `Documents/Carnet/Max/Nutrifood/…`.

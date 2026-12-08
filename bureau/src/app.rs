@@ -422,7 +422,7 @@ impl CarnetApp {
                 let _ = std::fs::create_dir_all(&dir);
                 system::open_path(&dir);
             }
-            ui.label(RichText::new(store.person_dir(person).display().to_string()).color(p.weak).size(12.0));
+            ui.label(RichText::new(short_path(&store.person_dir(person))).color(p.weak).size(12.0));
         });
         ui.add_space(10.0);
         let mut any = false;
@@ -514,7 +514,7 @@ impl CarnetApp {
                 if !self.removing {
                     if ui.button(RichText::new("Retirer cette personne").color(p.bad)).clicked() { self.removing = true; }
                 } else {
-                    ui.label(format!("Retirer {} de Carnet ? Ses fichiers restent dans {}.", person.nom, store.person_dir(person).display()));
+                    ui.label(format!("Retirer {} de Carnet ? Ses fichiers restent dans {}.", person.nom, short_path(&store.person_dir(person))));
                     if ui.button(RichText::new("Retirer").color(p.bad)).clicked() {
                         self.shared.config.lock().unwrap().personnes.retain(|x| x.id != person.id);
                         self.shared.save_config();
@@ -562,7 +562,7 @@ impl CarnetApp {
             look::card_title(ui, "Dossier Carnet", None);
             let root = self.store().root;
             ui.horizontal(|ui| {
-                ui.label(root.display().to_string());
+                ui.label(short_path(&root));
                 if ui.button("Ouvrir").clicked() { let _ = std::fs::create_dir_all(&root); system::open_path(&root); }
                 if ui.button("Changer…").clicked()
                     && let Some(dir) = rfd::FileDialog::new().set_directory(&root).pick_folder() {
@@ -709,5 +709,13 @@ impl eframe::App for CarnetApp {
         }
         let ctx = ui.ctx().clone();
         self.add_dialog(&ctx);
+    }
+}
+
+/// Chemin affiché : « ~/Documents/Carnet/Max » plutôt que le chemin complet.
+fn short_path(path: &std::path::Path) -> String {
+    match directories::BaseDirs::new().and_then(|b| path.strip_prefix(b.home_dir()).ok().map(std::path::Path::to_path_buf)) {
+        Some(rest) => format!("~{}{}", std::path::MAIN_SEPARATOR, rest.display()),
+        None => path.display().to_string(),
     }
 }
