@@ -1,0 +1,6 @@
+.DS_Store
+bureau/target/
+bureau/dist/
+*.AppImage
+*.zsync
+bureau/dist-linux/
