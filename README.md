@@ -16,7 +16,7 @@ Pour un **soignant** (diététicien, médecin, kiné…) qui suit plusieurs pati
 
 <img src="docs/captures/courbes-min.png" width="49%" alt="Courbes Moni-vie : sommeil et pas"> <img src="docs/captures/documents.png" width="49%" alt="Documents reçus, classés par appli et par date">
 
-<img src="docs/captures/telephone-envoye.png" width="24%" alt="Sur le téléphone : relevé envoyé et rangé"> <img src="docs/captures/telephone-fichier.png" width="24%" alt="Ordinateur injoignable : le fichier chiffré à envoyer">
+<img src="docs/captures/telephone.png" width="66%" alt="Sur le téléphone : relevé envoyé et rangé ; ordinateur injoignable, fichier chiffré à envoyer">
 
 ## Comment ça marche
 
